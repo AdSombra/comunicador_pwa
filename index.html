@@ -2,31 +2,52 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Tablero de Comunicación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1e3a8a">
+  <meta name="theme-color" content="#0f172a">
 </head>
 <body>
 
-  <!-- Barra superior donde se arma la frase -->
-  <header class="barra-frase">
-    <div id="contenedor-frase" class="frase-vacia" aria-live="polite">
-      Toca un pictograma para empezar...
+  <!-- Barra superior: Tira de frase + Controles principales -->
+  <header class="barra-superior">
+    <div id="contenedor-frase" class="tira-frase" aria-live="polite">
+      <span class="placeholder-frase">Toca los pictogramas para armar tu mensaje...</span>
     </div>
-    <div class="controles-frase">
-      <button id="btn-hablar" class="btn-accion btn-leer" aria-label="Leer frase completa">
-        🔊 Leer
+
+    <div class="controles-principales">
+      <button id="btn-hablar" class="btn-control btn-leer" aria-label="Leer frase completa">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+        <span>Leer</span>
       </button>
-      <button id="btn-borrar" class="btn-accion btn-limpiar" aria-label="Borrar frase">
-        🗑️ Borrar
+      <button id="btn-retroceso" class="btn-control btn-deshacer" aria-label="Borrar último pictograma">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
+      </button>
+      <button id="btn-borrar" class="btn-control btn-limpiar" aria-label="Borrar toda la frase">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
       </button>
     </div>
   </header>
 
-  <!-- Cuadrícula principal de pictogramas -->
-  <main id="tablero" class="cuadricula-pictogramas"></main>
+  <!-- Barra de navegación: Categorías + Ajuste de cuadrícula -->
+  <nav class="barra-herramientas">
+    <div id="tabs-categorias" class="grupo-tabs" role="tablist">
+      <!-- Se generan dinámicamente desde app.js -->
+    </div>
+
+    <div class="selector-tamano" title="Tamaño de botones">
+      <button class="btn-grid" data-cols="2" aria-label="Botones grandes">2×2</button>
+      <button class="btn-grid activo" data-cols="3" aria-label="Botones medianos">3×3</button>
+      <button class="btn-grid" data-cols="4" aria-label="Botones compactos">4×4</button>
+    </div>
+  </nav>
+
+  <!-- Tablero principal de pictogramas -->
+  <main id="tablero" class="cuadricula-pictogramas cols-3"></main>
 
   <script src="app.js"></script>
 </body>
