@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tablero de Comunicación</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
+</head>
+<body>
+
+  <!-- Barra superior donde se arma la frase -->
+  <header class="barra-frase">
+    <div id="contenedor-frase" class="frase-vacia" aria-live="polite">
+      Toca un pictograma para empezar...
+    </div>
+    <div class="controles-frase">
+      <button id="btn-hablar" class="btn-accion btn-leer" aria-label="Leer frase completa">
+        🔊 Leer
+      </button>
+      <button id="btn-borrar" class="btn-accion btn-limpiar" aria-label="Borrar frase">
+        🗑️ Borrar
+      </button>
+    </div>
+  </header>
+
+  <!-- Cuadrícula principal de pictogramas -->
+  <main id="tablero" class="cuadricula-pictogramas"></main>
+
+  <script src="app.js"></script>
+</body>
+</html>
